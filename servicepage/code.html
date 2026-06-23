@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services | Lumora Dental</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;family=Sora:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .service-card-hover:hover .icon-bg {
+            background-color: #1f656c;
+            color: #ffffff;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#476367",
+                        "on-primary-container": "#f5feff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#181c22",
+                        "on-secondary-container": "#4d696e",
+                        "clinical-blue-subtle": "#F3F6FF",
+                        "on-primary-fixed": "#002023",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c3c6cf",
+                        "tertiary-container": "#71757c",
+                        "tertiary-fixed": "#dfe2eb",
+                        "surface-white": "#FFFFFF",
+                        "on-secondary-fixed": "#011f23",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#edf5f6",
+                        "on-tertiary-container": "#fdfcff",
+                        "surface-bright": "#f3fbfc",
+                        "surface-container-high": "#e2eaea",
+                        "secondary-container": "#cae8ed",
+                        "on-surface-variant": "#3f4849",
+                        "tertiary": "#585c64",
+                        "surface-container": "#e7eff0",
+                        "inverse-surface": "#2a3233",
+                        "secondary-fixed": "#cae8ed",
+                        "surface-dim": "#d4dbdc",
+                        "on-secondary-fixed-variant": "#304b4f",
+                        "primary-fixed": "#adeef5",
+                        "inverse-on-surface": "#eaf2f3",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#aeccd1",
+                        "primary-fixed-dim": "#91d1d9",
+                        "on-primary": "#ffffff",
+                        "outline": "#6f797a",
+                        "surface": "#f3fbfc",
+                        "on-surface": "#151d1e",
+                        "primary": "#1f656c",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#dce4e5",
+                        "surface-variant": "#dce4e5",
+                        "surface-tint": "#23676e",
+                        "primary-container": "#3d7e85",
+                        "on-primary-fixed-variant": "#004f55",
+                        "deep-forest-text": "#011F23",
+                        "background": "#f3fbfc",
+                        "inverse-primary": "#91d1d9",
+                        "on-tertiary-fixed-variant": "#43474e",
+                        "outline-variant": "#bfc8c9",
+                        "on-background": "#151d1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "section-gap-mobile": "64px",
+                        "container-max-width": "1200px",
+                        "section-gap-desktop": "120px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface-white text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-white/90 backdrop-blur-md">
+<nav class="flex justify-between items-center px-gutter py-4 w-full max-w-[1200px] mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Lumora Dental</div>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Home</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Services</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">About Us</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all duration-200 active:scale-95">
+                Book Appointment
+            </button>
+</nav>
+</header>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative w-full py-section-gap-mobile md:py-24 px-gutter overflow-hidden bg-clinical-blue-subtle">
+<div class="max-w-[1200px] mx-auto relative z-10">
+<div class="max-w-2xl">
+<span class="inline-block px-3 py-1 bg-primary/10 text-primary font-label-md text-label-sm rounded-full mb-6">Expert Dental Care</span>
+<h1 class="font-headline-lg text-display-lg text-deep-forest-text mb-6">Comprehensive Clinical Excellence</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">
+                        At Lumora Dental, we blend state-of-the-art technology with a serene environment to provide personalized dental solutions that prioritize your comfort and clinical health.
+                    </p>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute right-0 top-0 w-1/3 h-full hidden lg:block opacity-20 pointer-events-none">
+
+</div>
+</section>
+<!-- Services Grid Section -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop px-gutter">
+<div class="max-w-[1200px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-gutter">
+<div class="max-w-xl">
+<h2 class="font-headline-lg text-headline-lg text-deep-forest-text mb-4">Our Specialized Services</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Explore our range of restorative, cosmetic, and emergency dental treatments designed for lasting results.</p>
+</div>
+<div class="flex gap-4">
+<span class="text-primary font-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">verified</span>
+                            Board Certified
+                        </span>
+</div>
+</div>
+<!-- Bento-inspired Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Service Card: Routine Cleanings (Large Primary) -->
+<div class="lg:col-span-2 group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-white service-card-hover transition-all duration-300">
+<div class="flex flex-col md:flex-row h-full">
+<div class="w-full md:w-1/2 p-8 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-clinical-blue-subtle text-primary flex items-center justify-center mb-6 icon-bg transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="clean_hands">clean_hands</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-deep-forest-text mb-3">Routine Cleanings</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                        Foundational oral health starts with professional hygiene sessions. Our clinical team utilizes ultrasonic technology to remove plaque and tartar with precision and minimal discomfort.
+                                    </p>
+</div>
+<a class="inline-flex items-center gap-2 text-primary font-label-md group-hover:gap-3 transition-all duration-200" href="#">
+                                    Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="w-full md:w-1/2 min-h-[300px]">
+<div class="w-full h-full bg-cover bg-center" data-alt="A clinical, high-resolution close-up of a professional dental hygienic tool in a brightly lit, modern dental office. The lighting is cool and sterile, emphasizing a high-standard clinical environment. The background shows soft blue accents and pristine white surfaces, evoking a sense of modern medical serenity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDOco27vaCENzV32kDqEWBBq_mQpNDKPaT1mVptxr0v6GtZ1S970Sfv9sJTllgwqu7iN2eojAZsWNjYZIEdbVn3JK0ucGRpHSYKbt_Kq0BSn2I6VmNoIhzKuhhLZJZgo9HmQtR3aftmK4lgBdJ4fIPggVy_BsFOxFeUkmCv-XUx6zzP0aLOtQ5AIilqmq_WuliYQNJXshqhyKBpT6XzHm4CP2JlSQSzeMru5p_rvghjqR6jCBhV5E5KgNWuVIbVVYyzbSx7Vij8mk0')"></div>
+</div>
+</div>
+</div>
+<!-- Service Card: Teeth Whitening -->
+<div class="group p-8 rounded-xl border border-outline-variant bg-surface-white service-card-hover transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-clinical-blue-subtle text-primary flex items-center justify-center mb-6 icon-bg transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="brightness_high">brightness_high</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-deep-forest-text mb-3">Teeth Whitening</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                Professional-grade whitening treatments that achieve up to eight shades of brightness in a single visit using pH-balanced whitening gels.
+                            </p>
+</div>
+<a class="inline-flex items-center gap-2 text-primary font-label-md group-hover:gap-3 transition-all duration-200" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Service Card: Dental Implants -->
+<div class="group p-8 rounded-xl border border-outline-variant bg-surface-white service-card-hover transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-clinical-blue-subtle text-primary flex items-center justify-center mb-6 icon-bg transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-deep-forest-text mb-3">Dental Implants</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                Permanent tooth replacement solutions using biocompatible titanium implants that mimic natural root structure and preserve jawbone integrity.
+                            </p>
+</div>
+<a class="inline-flex items-center gap-2 text-primary font-label-md group-hover:gap-3 transition-all duration-200" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Service Card: Emergency Care (Primary Highlight) -->
+<div class="group p-8 rounded-xl border border-primary/20 bg-primary/5 service-card-hover transition-all duration-300 flex flex-col justify-between border-2">
+<div>
+<div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined" data-icon="e911_emergency">e911_emergency</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Emergency Care</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                Acute pain or dental trauma requires immediate intervention. We offer same-day appointments for urgent clinical needs to provide rapid relief.
+                            </p>
+</div>
+<a class="inline-flex items-center gap-2 text-primary font-bold font-label-md group-hover:gap-3 transition-all duration-200" href="#">
+                            Immediate Support <span class="material-symbols-outlined text-sm">emergency_share</span>
+</a>
+</div>
+<!-- Service Card: Cosmetic Dentistry -->
+<div class="group p-8 rounded-xl border border-outline-variant bg-surface-white service-card-hover transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-clinical-blue-subtle text-primary flex items-center justify-center mb-6 icon-bg transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="face">face</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-deep-forest-text mb-3">Cosmetic Dentistry</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                From porcelain veneers to full smile makeovers, we blend clinical precision with aesthetic artistry for life-changing results.
+                            </p>
+</div>
+<a class="inline-flex items-center gap-2 text-primary font-label-md group-hover:gap-3 transition-all duration-200" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Technology Section -->
+<section class="w-full py-section-gap-mobile md:py-24 bg-surface-container-low px-gutter">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-lg">
+<img class="w-full h-full object-cover" data-alt="A professional dentist in a white clinical coat pointing at a digital panoramic dental X-ray on a high-definition monitor. The room is modern, sterile, and filled with soft, professional white lighting. The environment reflects high-end dental technology and patient-centric care in a clean, minimalist setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmhxjt5-cy2cVap_YcecmBCbTJZupVD3tfM_KlP_0-BZt7dX3E_2t0f6ojZj3pCFOxFhSUjSPIqAPHyWrvVcgbLeyFNlM7KPQCdkwiBxoLh8_eW8NotAkqba2u-Ik-Wzx3oxRIpBm3W7kX4OWsMw1MLWOyKmlbsllIBqc8GghWz0r9mbgDH9270uDuD7-ASWa1ypz8vZkaPS00Q6wWoQpcU4Z8n_WIqr4jP6iBFjnxRD6YfSJ9xpewT15VEnB-5hapdA6c62BSkDk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-6 left-6 p-4 glass-effect rounded-lg">
+<p class="text-primary font-bold font-label-md">Next-Gen Digital Imaging</p>
+</div>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-deep-forest-text mb-6">Driven by Technology</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                        We invest in the latest diagnostic tools to ensure accurate assessments and minimally invasive procedures. Our digital-first approach reduces radiation and chair time for a superior patient experience.
+                    </p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 font-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                            3D Cone Beam CT Scanning
+                        </li>
+<li class="flex items-center gap-3 font-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                            Intraoral Digital Scanners
+                        </li>
+<li class="flex items-center gap-3 font-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                            Laser Dental Treatments
+                        </li>
+</ul>
+<button class="border-2 border-primary text-primary px-8 py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-all duration-200">
+                        Our Technology
+                    </button>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-section-gap-mobile md:py-32 px-gutter text-center bg-surface-white relative overflow-hidden">
+<div class="max-w-3xl mx-auto relative z-10">
+<h2 class="font-headline-lg text-display-lg text-deep-forest-text mb-6">Ready for a Brighter, Healthier Smile?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+                    Schedule your comprehensive consultation today and experience the Lumora Dental difference in clinical excellence and patient care.
+                </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-lg font-label-md text-body-md hover:opacity-95 transition-all shadow-md active:scale-95">
+                        Book Appointment
+                    </button>
+<button class="bg-surface-white border border-outline text-secondary px-10 py-4 rounded-lg font-label-md text-body-md hover:bg-surface-container-low transition-all active:scale-95">
+                        View Pricing
+                    </button>
+</div>
+</div>
+<!-- Background atmosphere -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px] -z-0"></div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low">
+<div class="w-full py-section-gap-mobile md:py-16 px-gutter flex flex-col md:flex-row justify-between items-start gap-base max-w-[1200px] mx-auto border-t border-outline-variant/30">
+<div class="max-w-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary mb-4">Lumora Dental</div>
+<p class="text-on-surface-variant text-body-md mb-6 leading-relaxed">
+                    Providing high-standard clinical dentistry with a focus on patient comfort and modern medical innovation.
+                </p>
+<div class="flex gap-4">
+<a class="text-secondary hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-secondary hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-16">
+<div>
+<h4 class="font-label-md text-deep-forest-text mb-6">Quick Links</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Patient Portal</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Services</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">About Our Clinic</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-deep-forest-text mb-6">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Clinical Standards</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="w-full max-w-[1200px] mx-auto px-gutter py-8 border-t border-outline-variant/30 text-center md:text-left">
+<p class="text-secondary text-label-sm">© 2024 Lumora Dental. Clinical Serenity in Every Smile.</p>
+</div>
+</footer>
+<script>
+        // Simple scroll intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+            observer.observe(section);
+        });
+    </script>
+</body></html>

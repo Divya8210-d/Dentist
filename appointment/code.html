@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Book Appointment | Lumora Dental</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#476367",
+                    "on-primary-container": "#f5feff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#181c22",
+                    "on-secondary-container": "#4d696e",
+                    "clinical-blue-subtle": "#F3F6FF",
+                    "on-primary-fixed": "#002023",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c3c6cf",
+                    "tertiary-container": "#71757c",
+                    "tertiary-fixed": "#dfe2eb",
+                    "surface-white": "#FFFFFF",
+                    "on-secondary-fixed": "#011f23",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#edf5f6",
+                    "on-tertiary-container": "#fdfcff",
+                    "surface-bright": "#f3fbfc",
+                    "surface-container-high": "#e2eaea",
+                    "secondary-container": "#cae8ed",
+                    "on-surface-variant": "#3f4849",
+                    "tertiary": "#585c64",
+                    "surface-container": "#e7eff0",
+                    "inverse-surface": "#2a3233",
+                    "secondary-fixed": "#cae8ed",
+                    "surface-dim": "#d4dbdc",
+                    "on-secondary-fixed-variant": "#304b4f",
+                    "primary-fixed": "#adeef5",
+                    "inverse-on-surface": "#eaf2f3",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#aeccd1",
+                    "primary-fixed-dim": "#91d1d9",
+                    "on-primary": "#ffffff",
+                    "outline": "#6f797a",
+                    "surface": "#f3fbfc",
+                    "on-surface": "#151d1e",
+                    "primary": "#1f656c",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#dce4e5",
+                    "surface-variant": "#dce4e5",
+                    "surface-tint": "#23676e",
+                    "primary-container": "#3d7e85",
+                    "on-primary-fixed-variant": "#004f55",
+                    "deep-forest-text": "#011F23",
+                    "background": "#f3fbfc",
+                    "inverse-primary": "#91d1d9",
+                    "on-tertiary-fixed-variant": "#43474e",
+                    "outline-variant": "#bfc8c9",
+                    "on-background": "#151d1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "24px",
+                    "section-gap-mobile": "64px",
+                    "container-max-width": "1200px",
+                    "section-gap-desktop": "120px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Sora"],
+                    "headline-md": ["Sora"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active { color: #1f656c; font-weight: 600; }
+        .step-inactive { color: #6f797a; }
+        .service-card-selected { border-color: #1f656c; background-color: #F3F6FF; }
+        .transition-all-custom { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-white border-b border-outline-variant/30">
+<nav class="flex justify-between items-center px-gutter py-4 w-full max-w-[1200px] mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Lumora Dental</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Services</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">About Us</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all duration-200">
+                Book Appointment
+            </button>
+</nav>
+</header>
+<main class="pt-32 pb-section-gap-desktop max-w-[1200px] mx-auto px-gutter">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Side: Main Form Area -->
+<div class="lg:col-span-8">
+<div class="mb-12">
+<h1 class="font-display-lg text-display-lg text-primary mb-4">Schedule Your Visit</h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl">Expert dental care in a serene, professional environment. Follow our simple three-step process to secure your time.</p>
+</div>
+<!-- Step Indicator -->
+<div class="flex items-center gap-4 mb-12 overflow-x-auto pb-4 md:pb-0">
+<div class="flex items-center gap-3 shrink-0" id="indicator-1">
+<span class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary font-bold text-label-md">1</span>
+<span class="font-label-md text-label-md step-active">Select Service</span>
+</div>
+<div class="w-12 h-px bg-outline-variant"></div>
+<div class="flex items-center gap-3 shrink-0 opacity-40" id="indicator-2">
+<span class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface-variant font-bold text-label-md">2</span>
+<span class="font-label-md text-label-md step-inactive">Date &amp; Time</span>
+</div>
+<div class="w-12 h-px bg-outline-variant"></div>
+<div class="flex items-center gap-3 shrink-0 opacity-40" id="indicator-3">
+<span class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface-variant font-bold text-label-md">3</span>
+<span class="font-label-md text-label-md step-inactive">Your Details</span>
+</div>
+</div>
+<!-- Step 1: Select Service -->
+<div class="space-y-6" id="step-1-content">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="relative group cursor-pointer">
+<input checked="" class="peer sr-only" name="service" type="radio" value="checkup"/>
+<div class="p-6 bg-surface-white border border-outline-variant rounded-xl transition-all-custom peer-checked:border-primary peer-checked:bg-clinical-blue-subtle hover:border-primary/50">
+<div class="flex items-start justify-between mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">health_and_safety</span>
+<span class="text-label-sm font-label-sm text-secondary bg-secondary-container/30 px-2 py-1 rounded">60 min</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">General Checkup</h3>
+<p class="font-body-md text-body-md text-secondary">Routine examination, professional cleaning, and preventative consultation.</p>
+</div>
+</label>
+<label class="relative group cursor-pointer">
+<input class="peer sr-only" name="service" type="radio" value="cosmetic"/>
+<div class="p-6 bg-surface-white border border-outline-variant rounded-xl transition-all-custom peer-checked:border-primary peer-checked:bg-clinical-blue-subtle hover:border-primary/50">
+<div class="flex items-start justify-between mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">flare</span>
+<span class="text-label-sm font-label-sm text-secondary bg-secondary-container/30 px-2 py-1 rounded">90 min</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Cosmetic Consultation</h3>
+<p class="font-body-md text-body-md text-secondary">Aesthetic assessment for whitening, veneers, or orthodontic options.</p>
+</div>
+</label>
+<label class="relative group cursor-pointer">
+<input class="peer sr-only" name="service" type="radio" value="emergency"/>
+<div class="p-6 bg-surface-white border border-outline-variant rounded-xl transition-all-custom peer-checked:border-primary peer-checked:bg-clinical-blue-subtle hover:border-primary/50">
+<div class="flex items-start justify-between mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">emergency</span>
+<span class="text-label-sm font-label-sm text-secondary bg-secondary-container/30 px-2 py-1 rounded">45 min</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Emergency Visit</h3>
+<p class="font-body-md text-body-md text-secondary">Priority care for tooth pain, broken teeth, or acute discomfort.</p>
+</div>
+</label>
+<label class="relative group cursor-pointer">
+<input class="peer sr-only" name="service" type="radio" value="specialist"/>
+<div class="p-6 bg-surface-white border border-outline-variant rounded-xl transition-all-custom peer-checked:border-primary peer-checked:bg-clinical-blue-subtle hover:border-primary/50">
+<div class="flex items-start justify-between mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">medical_services</span>
+<span class="text-label-sm font-label-sm text-secondary bg-secondary-container/30 px-2 py-1 rounded">Varies</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Specialist Referral</h3>
+<p class="font-body-md text-body-md text-secondary">Follow-up appointment for periodontics, endodontics, or surgery.</p>
+</div>
+</label>
+</div>
+<div class="mt-12 flex justify-end">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all duration-200" onclick="nextStep(2)">
+                            Continue to Schedule
+                        </button>
+</div>
+</div>
+<!-- Step 2: Date & Time (Hidden by default) -->
+<div class="hidden space-y-8 animate-in fade-in duration-500" id="step-2-content">
+<div class="bg-surface-white p-8 border border-outline-variant rounded-2xl">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Simple Calendar Placeholder -->
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-6">Select Date</h4>
+<div class="grid grid-cols-7 gap-2 text-center text-label-sm font-label-sm mb-4">
+<div class="text-outline">M</div><div class="text-outline">T</div><div class="text-outline">W</div><div class="text-outline">T</div><div class="text-outline">F</div><div class="text-outline">S</div><div class="text-outline">S</div>
+</div>
+<div class="grid grid-cols-7 gap-2">
+<!-- Simplified 30 day grid -->
+<div class="h-10 flex items-center justify-center text-outline-variant">28</div>
+<div class="h-10 flex items-center justify-center text-outline-variant">29</div>
+<div class="h-10 flex items-center justify-center text-outline-variant">30</div>
+<div class="h-10 flex items-center justify-center hover:bg-clinical-blue-subtle cursor-pointer rounded">1</div>
+<div class="h-10 flex items-center justify-center bg-primary text-on-primary font-bold rounded">2</div>
+<div class="h-10 flex items-center justify-center hover:bg-clinical-blue-subtle cursor-pointer rounded">3</div>
+<div class="h-10 flex items-center justify-center text-outline-variant">4</div>
+<div class="h-10 flex items-center justify-center hover:bg-clinical-blue-subtle cursor-pointer rounded">5</div>
+<div class="h-10 flex items-center justify-center hover:bg-clinical-blue-subtle cursor-pointer rounded">6</div>
+<div class="h-10 flex items-center justify-center hover:bg-clinical-blue-subtle cursor-pointer rounded">7</div>
+<div class="h-10 flex items-center justify-center hover:bg-clinical-blue-subtle cursor-pointer rounded">8</div>
+<div class="h-10 flex items-center justify-center hover:bg-clinical-blue-subtle cursor-pointer rounded">9</div>
+<div class="h-10 flex items-center justify-center hover:bg-clinical-blue-subtle cursor-pointer rounded">10</div>
+<div class="h-10 flex items-center justify-center text-outline-variant">11</div>
+<!-- ... other days ... -->
+</div>
+</div>
+<!-- Time Slots -->
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-6">Available Slots</h4>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-3 px-4 border border-outline-variant rounded-lg text-label-md font-label-md hover:border-primary transition-all">09:00 AM</button>
+<button class="py-3 px-4 border border-primary bg-clinical-blue-subtle rounded-lg text-label-md font-label-md text-primary font-bold">10:30 AM</button>
+<button class="py-3 px-4 border border-outline-variant rounded-lg text-label-md font-label-md hover:border-primary transition-all">11:15 AM</button>
+<button class="py-3 px-4 border border-outline-variant rounded-lg text-label-md font-label-md hover:border-primary transition-all">02:00 PM</button>
+<button class="py-3 px-4 border border-outline-variant rounded-lg text-label-md font-label-md hover:border-primary transition-all">03:45 PM</button>
+<button class="py-3 px-4 border border-outline-variant rounded-lg text-label-md font-label-md hover:border-primary transition-all">04:30 PM</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-between">
+<button class="border border-outline text-secondary px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-all" onclick="nextStep(1)">
+                            Back
+                        </button>
+<button class="bg-primary text-on-primary px-10 py-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all" onclick="nextStep(3)">
+                            Patient Details
+                        </button>
+</div>
+</div>
+<!-- Step 3: Details (Hidden by default) -->
+<div class="hidden space-y-8 animate-in fade-in duration-500" id="step-3-content">
+<div class="bg-surface-white p-8 border border-outline-variant rounded-2xl">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-md text-label-md text-secondary mb-2">First Name</label>
+<input class="w-full px-4 py-3 border border-outline-variant rounded-lg focus:border-primary focus:ring-0 outline-none transition-all" placeholder="John" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-secondary mb-2">Last Name</label>
+<input class="w-full px-4 py-3 border border-outline-variant rounded-lg focus:border-primary focus:ring-0 outline-none transition-all" placeholder="Doe" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-md text-label-md text-secondary mb-2">Email Address</label>
+<input class="w-full px-4 py-3 border border-outline-variant rounded-lg focus:border-primary focus:ring-0 outline-none transition-all" placeholder="john@example.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-secondary mb-2">Phone Number</label>
+<input class="w-full px-4 py-3 border border-outline-variant rounded-lg focus:border-primary focus:ring-0 outline-none transition-all" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-secondary mb-2">Insurance Provider (Optional)</label>
+<input class="w-full px-4 py-3 border border-outline-variant rounded-lg focus:border-primary focus:ring-0 outline-none transition-all" placeholder="Provider name" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-secondary mb-2">Reason for Visit / Symptoms</label>
+<textarea class="w-full px-4 py-3 border border-outline-variant rounded-lg focus:border-primary focus:ring-0 outline-none transition-all" placeholder="Tell us more about your needs..." rows="3"></textarea>
+</div>
+<div class="flex items-center gap-3 py-2">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" id="terms" type="checkbox"/>
+<label class="text-label-sm font-label-sm text-secondary" for="terms">I agree to the privacy policy and patient terms of service.</label>
+</div>
+</form>
+</div>
+<div class="mt-12 flex justify-between">
+<button class="border border-outline text-secondary px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-all" onclick="nextStep(2)">
+                            Back
+                        </button>
+<button class="bg-primary text-on-primary px-10 py-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all shadow-lg shadow-primary/20" type="submit">
+                            Confirm Appointment
+                        </button>
+</div>
+</div>
+</div>
+<!-- Right Side: Sticky Info Sidebar -->
+<aside class="lg:col-span-4">
+<div class="sticky top-32 space-y-6">
+<!-- Clinic Image/Visual Anchor -->
+<div class="relative h-48 rounded-2xl overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-primary/10"></div>
+<img class="w-full h-full object-cover" data-alt="A bright, modern dental reception area with minimalist white marble counters, teal accent walls, and large windows letting in soft natural light. The space looks professional, clinical, yet incredibly welcoming and serene. No patients visible, focus on the architectural clean lines and hygienic professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK1cIzqAbyPDfGAlnGgxQ3KUjX5X85pBOO1tEJoZ_SwHwok5U6gfVAM0BOSZzRFeSrwJ_xJm5KUP-1GuCbzbuQhXJjNEqo_S8rWz17S08iyANbk3icD23HQdHMVXGVLUbdmQXLw6jl4xsVh9jDWWx7Q7qYcGI9UpigzevDySrt6LiqiXslytr7BgUAE9xTmHvrZW-AbBEhMdlzTAxg0wkcJ7FgMjcuR_dqpYJ0HPSKLlV0MHE_oiYpmfPQ43pyPeU6VKdyRN--urY"/>
+</div>
+<!-- Contact & Hours Card -->
+<div class="bg-surface-white border border-outline-variant rounded-2xl p-6">
+<h4 class="font-headline-md text-headline-md text-primary mb-6">Clinic Information</h4>
+<div class="space-y-4 mb-8">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">location_on</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">123 Serenity Way</p>
+<p class="text-label-sm font-label-sm text-secondary">Medical District, Suite 400</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">call</span>
+<p class="font-label-md text-label-md text-on-surface">(555) 234-5678</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">mail</span>
+<p class="font-label-md text-label-md text-on-surface">care@lumoradental.com</p>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-6">
+<p class="font-label-md text-label-md text-primary font-bold mb-4 uppercase tracking-wider">Business Hours</p>
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm font-label-sm">
+<span class="text-secondary">Mon - Thu</span>
+<span class="text-on-surface">8:00 AM - 6:00 PM</span>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm">
+<span class="text-secondary">Friday</span>
+<span class="text-on-surface">8:00 AM - 4:00 PM</span>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm">
+<span class="text-secondary">Sat - Sun</span>
+<span class="text-error font-bold">Closed</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Trust Seal -->
+<div class="bg-clinical-blue-subtle rounded-xl p-6 border border-primary/10">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-md text-label-md text-primary font-bold">Certified Care</span>
+</div>
+<p class="text-label-sm font-label-sm text-secondary">All clinicians at Lumora Dental are board-certified and utilize state-of-the-art sterilization technology.</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant/30">
+<div class="w-full py-section-gap-mobile md:py-16 px-gutter flex flex-col md:flex-row justify-between items-center gap-base max-w-[1200px] mx-auto">
+<div class="text-center md:text-left mb-8 md:mb-0">
+<div class="font-headline-md text-headline-md font-bold text-primary mb-2">Lumora Dental</div>
+<p class="text-label-sm font-label-sm text-secondary max-w-xs">© 2024 Lumora Dental. Clinical Serenity in Every Smile.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Patient Portal</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a>
+</div>
+</div>
+</footer>
+<script>
+        function nextStep(step) {
+            // Hide all content
+            document.getElementById('step-1-content').classList.add('hidden');
+            document.getElementById('step-2-content').classList.add('hidden');
+            document.getElementById('step-3-content').classList.add('hidden');
+
+            // Show selected content
+            document.getElementById(`step-${step}-content`).classList.remove('hidden');
+
+            // Update indicators
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById(`indicator-${i}`);
+                const circle = indicator.querySelector('span:first-child');
+                const text = indicator.querySelector('span:last-child');
+
+                if (i < step) {
+                    // Completed
+                    indicator.classList.remove('opacity-40');
+                    circle.classList.remove('bg-primary', 'bg-surface-container-high', 'text-on-surface-variant');
+                    circle.classList.add('bg-secondary', 'text-on-primary');
+                    circle.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span>';
+                    text.classList.remove('step-active', 'step-inactive');
+                    text.classList.add('text-secondary');
+                } else if (i === step) {
+                    // Active
+                    indicator.classList.remove('opacity-40');
+                    circle.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'bg-secondary');
+                    circle.classList.add('bg-primary', 'text-on-primary');
+                    circle.innerHTML = i;
+                    text.classList.remove('step-inactive');
+                    text.classList.add('step-active');
+                } else {
+                    // Inactive
+                    indicator.classList.add('opacity-40');
+                    circle.classList.remove('bg-primary', 'bg-secondary', 'text-on-primary');
+                    circle.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                    circle.innerHTML = i;
+                    text.classList.remove('step-active');
+                    text.classList.add('step-inactive');
+                }
+            }
+
+            // Smooth scroll to top of form
+            window.scrollTo({ top: 150, behavior: 'smooth' });
+        }
+    </script>
+</body></html>
