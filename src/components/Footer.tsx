@@ -22,7 +22,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-16">
+        <div className="grid grid-cols-2 gap-8 sm:gap-16">
           <div>
             <h4 className="font-label-md text-deep-forest-text mb-6">Quick Links</h4>
             <ul className="space-y-4">

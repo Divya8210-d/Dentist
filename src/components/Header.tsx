@@ -119,9 +119,13 @@ export default function Header() {
               onClick={() => setIsOpen(false)}
               className={`${
                 isActive(item.href)
-                  ? "text-primary font-bold text-label-md"
-                  : "text-secondary hover:text-primary font-label-md"
-              } py-2`}
+                  ? isTransparent
+                    ? "text-white font-bold text-label-md border-l-2 border-white pl-2"
+                    : "text-primary font-bold text-label-md border-l-2 border-primary pl-2"
+                  : isTransparent
+                  ? "text-white/75 hover:text-white font-label-md pl-2"
+                  : "text-secondary hover:text-primary font-label-md pl-2"
+              } py-2 block`}
             >
               {item.name}
             </Link>

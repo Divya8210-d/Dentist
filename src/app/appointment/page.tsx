@@ -294,12 +294,12 @@ export default function Appointment() {
                 {/* Step 2 Content */}
                 {currentStep === 2 && (
                   <div className="space-y-8 step-content-anim">
-                    <div className="bg-white/60 backdrop-blur-sm p-8 border border-outline-variant rounded-2xl">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div className="bg-white/60 backdrop-blur-sm p-4 sm:p-8 border border-outline-variant rounded-2xl">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                         {/* Interactive Calendar Grid */}
                         <div>
                           <h4 className="font-headline-md text-headline-md text-primary mb-6">Select Date</h4>
-                          <div className="grid grid-cols-7 gap-2 text-center text-label-sm font-label-sm mb-4">
+                          <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-label-sm font-label-sm mb-4">
                             <div className="text-outline">M</div>
                             <div className="text-outline">T</div>
                             <div className="text-outline">W</div>
@@ -308,7 +308,7 @@ export default function Appointment() {
                             <div className="text-outline">S</div>
                             <div className="text-outline">S</div>
                           </div>
-                          <div className="grid grid-cols-7 gap-2 text-center">
+                          <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center">
                             {/* Days offset placeholders for mock calendar */}
                             <div className="h-10 flex items-center justify-center text-outline-variant">28</div>
                             <div className="h-10 flex items-center justify-center text-outline-variant">29</div>
@@ -387,7 +387,7 @@ export default function Appointment() {
                 {/* Step 3 Content */}
                 {currentStep === 3 && (
                   <form onSubmit={handleConfirm} className="space-y-8 step-content-anim">
-                    <div className="bg-white/60 backdrop-blur-sm p-8 border border-outline-variant rounded-2xl">
+                    <div className="bg-white/60 backdrop-blur-sm p-4 sm:p-8 border border-outline-variant rounded-2xl">
                       <div className="space-y-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
