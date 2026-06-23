@@ -198,7 +198,7 @@ export default function About() {
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           {/* Left Column: Image, Socials, and Address Card */}
           <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
-            <div className="relative rounded-[2rem] overflow-hidden shadow-lg aspect-[4/5] border-4 border-white">
+            <div className="relative rounded-[2rem] overflow-hidden shadow-lg aspect-[4/5] border-4 border-white w-full max-w-[350px] lg:max-w-none mx-auto">
               <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCOrJ8VV-codjLnhXyJUnWeHJaMbXrIb4XxwiyN0dyuBVt-2gmpW9J25J0N_c9h_4pNXvUPiMGfluOlllhFVsRXJ9gDrB9ImXNj-0VqFO0Fk0byJ6An6-VMlK151F9TbpHN0tIWE1Fqa4-OuuK9XoOt5zVV-ZfdLJScFICkpIM6rbm0k9FPxLLKbvawm0v7RiWPX3ugh6ZWvw-trLqZFbfVHB_vNFBpAee7DCNoxaJutUsZcxfF3c4-f6O4h_7CYjdjtcSVW7yGQc"
                 alt="Dr. Elena Vance portrait"

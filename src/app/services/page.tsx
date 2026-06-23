@@ -323,7 +323,7 @@ export default function Services() {
       <section className="gsap-reveal w-full py-16 md:py-24 radial-section-bg px-gutter">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           {/* Left Visual Illustration */}
-          <div className="lg:col-span-6 relative rounded-2xl overflow-hidden aspect-[4/3] shadow-lg group">
+          <div className="lg:col-span-6 relative rounded-2xl overflow-hidden aspect-[4/3] shadow-lg group w-full max-w-[450px] lg:max-w-none mx-auto">
             <Image
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmhxjt5-cy2cVap_YcecmBCbTJZupVD3tfM_KlP_0-BZt7dX3E_2t0f6ojZj3pCFOxFhSUjSPIqAPHyWrvVcgbLeyFNlM7KPQCdkwiBxoLh8_eW8NotAkqba2u-Ik-Wzx3oxRIpBm3W7kX4OWsMw1MLWOyKmlbsllIBqc8GghWz0r9mbgDH9270uDuD7-ASWa1ypz8vZkaPS00Q6wWoQpcU4Z8n_WIqr4jP6iBFjnxRD6YfSJ9xpewT15VEnB-5hapdA6c62BSkDk"
               alt="Panoramic digital diagnostics screen visualization"

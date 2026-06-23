@@ -274,7 +274,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-lg group">
+          <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-lg group w-full max-w-[450px] lg:max-w-none mx-auto">
             <Image
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmhxjt5-cy2cVap_YcecmBCbTJZupVD3tfM_KlP_0-BZt7dX3E_2t0f6ojZj3pCFOxFhSUjSPIqAPHyWrvVcgbLeyFNlM7KPQCdkwiBxoLh8_eW8NotAkqba2u-Ik-Wzx3oxRIpBm3W7kX4OWsMw1MLWOyKmlbsllIBqc8GghWz0r9mbgDH9270uDuD7-ASWa1ypz8vZkaPS00Q6wWoQpcU4Z8n_WIqr4jP6iBFjnxRD6YfSJ9xpewT15VEnB-5hapdA6c62BSkDk"
               alt="Panoramic diagnostic dental X-ray screen"
@@ -459,10 +459,10 @@ export default function Home() {
       <section className="gsap-reveal py-12 md:py-16 px-gutter radial-section-bg">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           {/* Doctor Image Block with Shifted Panel frame decoration */}
-          <div className="lg:col-span-5 relative flex justify-center items-center">
+          <div className="lg:col-span-5 w-full max-w-[350px] lg:max-w-none mx-auto relative aspect-[4/5]">
             {/* Shifted backdrop panel frame */}
-            <div className="absolute w-full h-full bg-[#d2f1ee]/40 rounded-[2.5rem] translate-x-4 translate-y-4" />
-            <div className="w-full rounded-[2.5rem] overflow-hidden shadow-xl aspect-[4/5] relative z-10 border-4 border-white hover:scale-[1.01] transition-transform duration-300">
+            <div className="absolute inset-0 bg-[#d2f1ee]/40 rounded-[2.5rem] translate-x-4 translate-y-4" />
+            <div className="absolute inset-0 rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-white hover:scale-[1.01] transition-transform duration-300 z-10">
               <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCOrJ8VV-codjLnhXyJUnWeHJaMbXrIb4XxwiyN0dyuBVt-2gmpW9J25J0N_c9h_4pNXvUPiMGfluOlllhFVsRXJ9gDrB9ImXNj-0VqFO0Fk0byJ6An6-VMlK151F9TbpHN0tIWE1Fqa4-OuuK9XoOt5zVV-ZfdLJScFICkpIM6rbm0k9FPxLLKbvawm0v7RiWPX3ugh6ZWvw-trLqZFbfVHB_vNFBpAee7DCNoxaJutUsZcxfF3c4-f6O4h_7CYjdjtcSVW7yGQc"
                 alt="Dr. Elena Vance, Lead Prosthodontist and Founder"

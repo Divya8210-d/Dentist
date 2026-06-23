@@ -67,7 +67,7 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-4">
-          <Link href="/appointment">
+          <Link href="/appointment" className="hidden md:block">
             <button
               className={`px-6 py-3 rounded-full font-label-md text-label-md hover:scale-102 active:scale-98 transition-all duration-200 font-bold flex items-center gap-2 cursor-pointer shadow-sm ${
                 isTransparent
@@ -130,6 +130,29 @@ export default function Header() {
               {item.name}
             </Link>
           ))}
+          {/* Mobile dropdown button */}
+          <div className="pt-2 border-t border-outline-variant/20">
+            <Link href="/appointment" onClick={() => setIsOpen(false)}>
+              <button
+                className={`w-full px-6 py-3 rounded-full font-label-md text-label-md font-bold flex items-center justify-center gap-2 cursor-pointer shadow-sm ${
+                  isTransparent
+                    ? "bg-white text-deep-forest-text"
+                    : "bg-primary text-on-primary"
+                }`}
+              >
+                Get Appointment
+                <span
+                  className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] leading-none ${
+                    isTransparent ? "bg-deep-forest-text text-white" : "bg-white text-primary"
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[12px] font-bold">
+                    north_east
+                  </span>
+                </span>
+              </button>
+            </Link>
+          </div>
         </div>
       )}
     </header>
