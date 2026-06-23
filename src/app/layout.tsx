@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${dmSans.variable} h-full antialiased`}
+      className={`${playfair.variable} ${dmSans.variable} antialiased`}
     >
       <head>
         <link
@@ -37,7 +37,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col font-dm-sans text-on-surface">
+      <body className="min-h-screen flex flex-col font-dm-sans text-on-surface">
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />

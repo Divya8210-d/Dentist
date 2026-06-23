@@ -1,9 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
 
 export default function Appointment() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
 
@@ -21,6 +25,38 @@ export default function Appointment() {
 
   // Error state
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  useGSAP(
+    () => {
+      // 1. Initial entrance animations for layout panels
+      const tl = gsap.timeline();
+      tl.from(".appointment-form-panel", {
+        opacity: 0,
+        x: -40,
+        duration: 0.8,
+        ease: "power3.out",
+      })
+      .from(".appointment-sidebar-panel", {
+        opacity: 0,
+        x: 40,
+        duration: 0.8,
+        ease: "power3.out",
+      }, "-=0.6");
+    },
+    { scope: containerRef }
+  );
+
+  useGSAP(
+    () => {
+      // 2. Animate step transitions
+      gsap.fromTo(
+        ".step-content-anim",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }
+      );
+    },
+    { dependencies: [currentStep], scope: containerRef }
+  );
 
   const servicesMap: Record<string, { title: string; duration: string; desc: string; icon: string }> = {
     checkup: {
@@ -77,11 +113,12 @@ export default function Appointment() {
   };
 
   return (
-    <div className="overflow-x-hidden">
-      <div className="pt-16 pb-section-gap-desktop max-w-[1200px] mx-auto px-gutter mt-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+    <div ref={containerRef}>
+      <section className="pt-6 pb-section-gap-desktop radial-section-bg w-full px-gutter">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
           {/* Main Area */}
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 appointment-form-panel">
             {submitted ? (
               /* Success Confirmation Card */
               <div className="bg-white/60 backdrop-blur-sm border border-outline-variant rounded-2xl p-8 md:p-12 text-center space-y-6 shadow-sm animate-in fade-in duration-500">
@@ -219,7 +256,7 @@ export default function Appointment() {
 
                 {/* Step 1 Content */}
                 {currentStep === 1 && (
-                  <div className="space-y-6 animate-in fade-in duration-300">
+                  <div className="space-y-6 step-content-anim">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {Object.entries(servicesMap).map(([key, item]) => (
                         <label key={key} className="relative group cursor-pointer block">
@@ -256,7 +293,7 @@ export default function Appointment() {
 
                 {/* Step 2 Content */}
                 {currentStep === 2 && (
-                  <div className="space-y-8 animate-in fade-in duration-300">
+                  <div className="space-y-8 step-content-anim">
                     <div className="bg-white/60 backdrop-blur-sm p-8 border border-outline-variant rounded-2xl">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                         {/* Interactive Calendar Grid */}
@@ -349,7 +386,7 @@ export default function Appointment() {
 
                 {/* Step 3 Content */}
                 {currentStep === 3 && (
-                  <form onSubmit={handleConfirm} className="space-y-8 animate-in fade-in duration-300">
+                  <form onSubmit={handleConfirm} className="space-y-8 step-content-anim">
                     <div className="bg-white/60 backdrop-blur-sm p-8 border border-outline-variant rounded-2xl">
                       <div className="space-y-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -481,16 +518,18 @@ export default function Appointment() {
           </div>
 
           {/* Sticky Info Sidebar */}
-          <aside className="lg:col-span-4">
+          <aside className="lg:col-span-4 appointment-sidebar-panel">
             <div className="sticky top-32 space-y-6">
               {/* Clinic Image */}
               <div className="relative h-48 rounded-2xl overflow-hidden shadow-sm">
-                <div className="absolute inset-0 bg-primary/10"></div>
-                <img
-                  className="w-full h-full object-cover"
+                <Image
+                  className="object-cover"
                   alt="A bright, modern dental reception area with minimalist white marble counters"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK1cIzqAbyPDfGAlnGgxQ3KUjX5X85pBOO1tEJoZ_SwHwok5U6gfVAM0BOSZzRFeSrwJ_xJm5KUP-1GuCbzbuQhXJjNEqo_S8rWz17S08iyANbk3icD23HQdHMVXGVLUbdmQXLw6jl4xsVh9jDWWx7Q7qYcGI9UpigzevDySrt6LiqiXslytr7BgUAE9xTmHvrZW-AbBEhMdlzTAxg0wkcJ7FgMjcuR_dqpYJ0HPSKLlV0MHE_oiYpmfPQ43pyPeU6VKdyRN--urY"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
                 />
+                <div className="absolute inset-0 bg-primary/10 pointer-events-none"></div>
               </div>
 
               {/* Contact Card */}
@@ -551,6 +590,7 @@ export default function Appointment() {
           </aside>
         </div>
       </div>
-    </div>
+    </section>
+  </div>
   );
 }

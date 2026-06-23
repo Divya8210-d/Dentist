@@ -74,11 +74,16 @@
   --foreground: #151d1e;
 }
 
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
 body {
   background: linear-gradient(135deg, #d2f1ee 0%, #f2faf9 50%, #ffffff 100%) fixed;
   color: var(--foreground);
   font-family: var(--font-playfair), serif;
-  overflow-x: hidden;
+  overflow: visible;
 }
 
 /* Material Symbols Icon config */
@@ -217,4 +222,9 @@ body {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Custom radial gradient utilizing light versions of #2B7A84 and #8EBFC4 */
+.radial-section-bg {
+  background: radial-gradient(circle at center, #ccebec 0%, #e6f4f5 60%, #ffffff 100%) !important;
 }

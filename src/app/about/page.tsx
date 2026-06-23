@@ -1,37 +1,77 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export default function About() {
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.05,
-    };
+  const containerRef = useRef<HTMLDivElement>(null);
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("opacity-100", "translate-y-0");
-          entry.target.classList.remove("opacity-0", "translate-y-10");
+  useGSAP(
+    () => {
+      // 1. Hero Content Entrance Animations
+      const tl = gsap.timeline();
+      tl.from(".hero-anim-title", {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+      })
+      .from(".hero-anim-text", {
+        y: 20,
+        opacity: 0,
+        duration: 0.6,
+        ease: "power2.out",
+      }, "-=0.5")
+      .from(".hero-anim-btn", {
+        scale: 0.9,
+        opacity: 0,
+        duration: 0.5,
+        ease: "back.out(1.7)",
+      }, "-=0.4")
+      .from(".hero-anim-stat", {
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.15,
+        ease: "power2.out",
+      }, "-=0.3");
+
+      // 2. Scroll Trigger Reveal Animations for Sections
+      const sections = gsap.utils.toArray(".gsap-reveal");
+      sections.forEach((sec: any) => {
+        const target = sec.querySelector(".relative.z-20") || sec.querySelector(":scope > div");
+        if (target) {
+          gsap.fromTo(
+            target,
+            { opacity: 0, y: 30 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: sec,
+                start: "top 85%",
+                toggleActions: "play none none none",
+              },
+            }
+          );
         }
       });
-    }, observerOptions);
-
-    const sections = document.querySelectorAll(".scroll-reveal");
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
-
-    return () => {
-      sections.forEach((section) => {
-        observer.unobserve(section);
-      });
-    };
-  }, []);
+    },
+    { scope: containerRef }
+  );
 
   return (
-    <div className="overflow-x-hidden">
+    <div ref={containerRef}>
       {/* 1. HERO SECTION (Gradient Background + Stats) */}
       <section className="relative w-full pt-32 pb-16 md:pt-48 md:pb-20 px-gutter overflow-hidden bg-gradient-to-b from-[#2B7A84] via-[#8EBFC4] to-white">
         <div className="max-w-[1200px] mx-auto relative z-10 space-y-12">
@@ -39,13 +79,13 @@ export default function About() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6 text-left">
-              <h1 className="font-display-lg text-[44px] md:text-[60px] font-bold text-deep-forest-text leading-[1.1]">
+              <h1 className="hero-anim-title font-display-lg text-[32px] sm:text-[44px] md:text-[60px] font-bold text-deep-forest-text leading-[1.1]">
                 Trusted Dental Experts, Decades of Care
               </h1>
-              <p className="font-body-lg text-body-lg text-secondary max-w-xl leading-relaxed">
+              <p className="hero-anim-text font-body-lg text-body-lg text-secondary max-w-xl leading-relaxed">
                 At demo, we combine compassion, innovation, and expertise to provide care you can trust. Your smile is our mission, and your comfort is our priority.
               </p>
-              <div className="pt-2">
+              <div className="hero-anim-btn pt-2">
                 <Link href="/appointment">
                   <button className="bg-[#011F23] hover:bg-[#073035] text-white px-8 py-4 rounded-full font-bold flex items-center gap-3 hover:scale-102 active:scale-98 transition-all duration-200 shadow-md cursor-pointer">
                     Book An Appointment
@@ -59,7 +99,7 @@ export default function About() {
 
             {/* Right Stats */}
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-8 justify-center lg:items-start lg:pl-16">
-              <div className="space-y-2">
+              <div className="hero-anim-stat space-y-2">
                 <h3 className="font-display-lg text-[44px] md:text-[56px] font-bold text-primary leading-none">
                   25+
                 </h3>
@@ -67,7 +107,7 @@ export default function About() {
                   Years of Dental Excellence
                 </p>
               </div>
-              <div className="space-y-2">
+              <div className="hero-anim-stat space-y-2">
                 <h3 className="font-display-lg text-[44px] md:text-[56px] font-bold text-primary leading-none">
                   10k+
                 </h3>
@@ -81,7 +121,7 @@ export default function About() {
       </section>
 
       {/* 2. "OUR STORY" SECTION (Collage) */}
-      <section className="scroll-reveal transition-all duration-700 opacity-0 translate-y-10 py-16 md:py-24 px-gutter bg-transparent">
+      <section className="gsap-reveal py-16 md:py-24 px-gutter radial-section-bg">
         <div className="max-w-[1200px] mx-auto text-center space-y-12">
           {/* Badge & Typography */}
           <div className="space-y-6 max-w-3xl mx-auto">
@@ -98,45 +138,55 @@ export default function About() {
           </div>
 
           {/* Staggered Image Collage */}
-          <div className="flex flex-wrap md:flex-nowrap justify-center items-center gap-4 pt-16 overflow-x-auto pb-8">
+          <div className="flex flex-wrap justify-center items-center gap-4 pt-16 pb-8">
             {/* Photo 1: X-ray */}
-            <div className="w-[170px] h-[220px] shrink-0 rounded-2xl overflow-hidden shadow-sm md:-translate-y-6 hover:scale-105 transition-transform duration-300">
-              <img
-                className="w-full h-full object-cover"
-                alt="Clinic diagnostics"
+            <div className="relative w-[170px] h-[220px] shrink-0 rounded-2xl overflow-hidden shadow-sm md:-translate-y-6 hover:scale-105 transition-transform duration-300">
+              <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmhxjt5-cy2cVap_YcecmBCbTJZupVD3tfM_KlP_0-BZt7dX3E_2t0f6ojZj3pCFOxFhSUjSPIqAPHyWrvVcgbLeyFNlM7KPQCdkwiBxoLh8_eW8NotAkqba2u-Ik-Wzx3oxRIpBm3W7kX4OWsMw1MLWOyKmlbsllIBqc8GghWz0r9mbgDH9270uDuD7-ASWa1ypz8vZkaPS00Q6wWoQpcU4Z8n_WIqr4jP6iBFjnxRD6YfSJ9xpewT15VEnB-5hapdA6c62BSkDk"
+                alt="Clinic diagnostics"
+                fill
+                sizes="170px"
+                className="object-cover"
               />
             </div>
             {/* Photo 2: Team Standing */}
-            <div className="w-[170px] h-[220px] shrink-0 rounded-2xl overflow-hidden shadow-sm md:translate-y-4 hover:scale-105 transition-transform duration-300">
-              <img
-                className="w-full h-full object-cover"
-                alt="Dental clinicians group portrait"
+            <div className="relative w-[170px] h-[220px] shrink-0 rounded-2xl overflow-hidden shadow-sm md:translate-y-4 hover:scale-105 transition-transform duration-300">
+              <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhaXbx5BKsIxQeN48_NTgrKonBZF-L7RwmgthT70o_EmPlHO6ERVE899kgB7i3XlDkWAWrGKbLkzUlpV4MPLR61im0XPhXdx69Enyxcz_Traqixq2rxpgkF1FHNrTp3duGrxuTCWbm08liJxG8dZLP0NX0WfUeaXtlggh7pIGBeKGKHbexVj4JXMwRZjJ61bZq9pr4xV-8HFcHY-y0xqD4VvdHrh5vJTTkScQHSgIXTB04KpHdzdCrqGoWMgzxuvWXnJaPtbRnnwI"
+                alt="Dental clinicians group portrait"
+                fill
+                sizes="170px"
+                className="object-cover"
               />
             </div>
             {/* Photo 3: Dental Chair (Center Large) */}
-            <div className="w-[260px] h-[260px] shrink-0 rounded-2xl overflow-hidden shadow-md md:translate-y-8 border-4 border-white z-10 hover:scale-105 transition-transform duration-300">
-              <img
-                className="w-full h-full object-cover"
-                alt="Teal modern dental chair therapy room"
+            <div className="relative w-[260px] h-[260px] shrink-0 rounded-2xl overflow-hidden shadow-md md:translate-y-8 border-4 border-white z-10 hover:scale-105 transition-transform duration-300">
+              <Image
                 src="/hero_modern_clinic.png"
+                alt="Teal modern dental chair therapy room"
+                fill
+                sizes="260px"
+                className="object-cover"
               />
             </div>
             {/* Photo 4: Patient Treatment */}
-            <div className="w-[170px] h-[220px] shrink-0 rounded-2xl overflow-hidden shadow-sm md:translate-y-4 hover:scale-105 transition-transform duration-300">
-              <img
-                className="w-full h-full object-cover"
-                alt="Dentist treating patient"
+            <div className="relative w-[170px] h-[220px] shrink-0 rounded-2xl overflow-hidden shadow-sm md:translate-y-4 hover:scale-105 transition-transform duration-300">
+              <Image
                 src="/hero_dentist_treatment.png"
+                alt="Dentist treating patient"
+                fill
+                sizes="170px"
+                className="object-cover"
               />
             </div>
             {/* Photo 5: Reception Lobby */}
-            <div className="w-[170px] h-[220px] shrink-0 rounded-2xl overflow-hidden shadow-sm md:-translate-y-6 hover:scale-105 transition-transform duration-300">
-              <img
-                className="w-full h-full object-cover"
-                alt="Serene lobby counter check-in"
+            <div className="relative w-[170px] h-[220px] shrink-0 rounded-2xl overflow-hidden shadow-sm md:-translate-y-6 hover:scale-105 transition-transform duration-300">
+              <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK1cIzqAbyPDfGAlnGgxQ3KUjX5X85pBOO1tEJoZ_SwHwok5U6gfVAM0BOSZzRFeSrwJ_xJm5KUP-1GuCbzbuQhXJjNEqo_S8rWz17S08iyANbk3icD23HQdHMVXGVLUbdmQXLw6jl4xsVh9jDWWx7Q7qYcGI9UpigzevDySrt6LiqiXslytr7BgUAE9xTmHvrZW-AbBEhMdlzTAxg0wkcJ7FgMjcuR_dqpYJ0HPSKLlV0MHE_oiYpmfPQ43pyPeU6VKdyRN--urY"
+                alt="Serene lobby counter check-in"
+                fill
+                sizes="170px"
+                className="object-cover"
               />
             </div>
           </div>
@@ -144,15 +194,17 @@ export default function About() {
       </section>
 
       {/* 3. DOCTOR PROFILE & CLINIC FOUNDATION STORY (Soft Teal/Gray Background) */}
-      <section className="scroll-reveal transition-all duration-700 opacity-0 translate-y-10 py-16 md:py-24 px-gutter bg-transparent">
+      <section className="gsap-reveal py-16 md:py-24 px-gutter radial-section-bg">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           {/* Left Column: Image, Socials, and Address Card */}
           <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
             <div className="relative rounded-[2rem] overflow-hidden shadow-lg aspect-[4/5] border-4 border-white">
-              <img
-                className="w-full h-full object-cover"
-                alt="Dr. Elena Vance portrait"
+              <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCOrJ8VV-codjLnhXyJUnWeHJaMbXrIb4XxwiyN0dyuBVt-2gmpW9J25J0N_c9h_4pNXvUPiMGfluOlllhFVsRXJ9gDrB9ImXNj-0VqFO0Fk0byJ6An6-VMlK151F9TbpHN0tIWE1Fqa4-OuuK9XoOt5zVV-ZfdLJScFICkpIM6rbm0k9FPxLLKbvawm0v7RiWPX3ugh6ZWvw-trLqZFbfVHB_vNFBpAee7DCNoxaJutUsZcxfF3c4-f6O4h_7CYjdjtcSVW7yGQc"
+                alt="Dr. Elena Vance portrait"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
               />
             </div>
 
@@ -274,7 +326,7 @@ export default function About() {
       </section>
 
       {/* 4. "OUR SUCCESS NUMBER" SECTION (Bento) */}
-      <section className="scroll-reveal transition-all duration-700 opacity-0 translate-y-10 py-16 md:py-24 px-gutter bg-transparent">
+      <section className="gsap-reveal py-16 md:py-24 px-gutter radial-section-bg">
         <div className="max-w-[1200px] mx-auto space-y-16">
           {/* Badge & Header */}
           <div className="text-center space-y-6 max-w-3xl mx-auto">
@@ -291,9 +343,12 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter items-stretch">
             {/* Column 1: Child treatment vertical card */}
             <div className="relative rounded-[2rem] overflow-hidden shadow-sm min-h-[320px] md:min-h-full flex flex-col justify-end group hover:shadow-md transition-shadow duration-300">
-              <div
-                className="absolute inset-0 bg-cover bg-center group-hover:scale-103 transition-transform duration-500 z-0"
-                style={{ backgroundImage: "url('/success_child_dentist.png')" }}
+              <Image
+                src="/success_child_dentist.png"
+                alt="Child receiving gentle dental checkup from pediatrician"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover group-hover:scale-103 transition-transform duration-500 z-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent z-10" />
               <div className="p-8 relative z-20 text-white mt-auto">
@@ -337,9 +392,12 @@ export default function About() {
 
             {/* Column 3: Dentist work vertical card */}
             <div className="relative rounded-[2rem] overflow-hidden shadow-sm min-h-[320px] md:min-h-full flex flex-col justify-end group hover:shadow-md transition-shadow duration-300">
-              <div
-                className="absolute inset-0 bg-cover bg-center group-hover:scale-103 transition-transform duration-500 z-0"
-                style={{ backgroundImage: "url('/success_dentist_work.png')" }}
+              <Image
+                src="/success_dentist_work.png"
+                alt="Prosthodontist dentist performing restoration procedure"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover group-hover:scale-103 transition-transform duration-500 z-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent z-10" />
               <div className="p-8 relative z-20 text-white mt-auto">
@@ -357,11 +415,14 @@ export default function About() {
       </section>
 
       {/* 5. CTA SECTION (Mockup Matching: Full Width, Team background + Left glow overlay + White pill button ↗) */}
-      <section className="scroll-reveal transition-all duration-700 opacity-0 translate-y-10 relative overflow-hidden py-20 md:py-28 px-gutter text-center shadow-2xl w-full rounded-t-2xl md:rounded-t-[2.5rem]">
+      <section className="gsap-reveal relative overflow-hidden py-20 md:py-28 px-gutter text-center shadow-2xl w-full rounded-t-2xl md:rounded-t-[2.5rem]">
         {/* Background image of clinic team */}
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: "url('/about_team_banner.png')" }}
+        <Image
+          src="/about_team_banner.png"
+          alt="Dental clinic team group portrait background"
+          fill
+          sizes="100vw"
+          className="object-cover z-0 animate-in fade-in duration-500"
         />
         {/* Dark Overlay Filter */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#011f23]/95 via-[#011f23]/85 to-[#011f23]/95 z-10" />
